@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>疾风割草 · 3D 网页割草小游戏</title>
+<meta name="description" content="3D 网页割草小游戏：在草地上挥刀横扫成群怪物，升级强化，撑得越久越好。">
+<meta name="theme-color" content="#6aad45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="游戏画面"></canvas>
+<div id="joy-zone"></div>
+<div id="joy-base"><div id="joy-knob"></div></div>
+<div id="dmg-layer" class="dmg-layer"></div>
+<div id="vignette"></div>
+<div id="fps" class="fps" hidden></div>
+
+<div id="hud" class="hud" hidden>
+  <div class="xpbar"><div class="xp-fill" id="xp-fill"></div></div>
+  <div class="hud-row">
+    <div class="hud-left">
+      <span class="lv" id="lv">Lv 1</span>
+      <div class="hp">
+        <div class="hp-track"><div class="hp-fill" id="hp-fill"></div></div>
+        <span class="hp-text" id="hp-text">100 / 100</span>
+      </div>
+    </div>
+    <div class="hud-mid"><span class="big" id="time">00:00</span></div>
+    <div class="hud-right"><span class="big" id="kills">0</span><span class="lbl">击杀</span></div>
+  </div>
+  <div class="banner" id="banner"></div>
+  <div class="hud-btns">
+    <button type="button" class="icon-btn" id="btn-pause" aria-label="暂停">❚❚</button>
+    <button type="button" class="icon-btn" id="btn-mute" aria-label="静音">🔊</button>
+  </div>
+  <button type="button" class="skill" id="btn-spin">
+    <span class="skill-cd" id="spin-cd"></span>
+    <span class="skill-name">旋风斩</span>
+    <span class="skill-key">空格</span>
+  </button>
+</div>
+
+<section class="overlay" id="ov-menu">
+  <div class="panel">
+    <h1 class="title">疾风<span>割草</span></h1>
+    <p class="sub">挥刀横扫成群怪物 · 升级强化 · 撑得越久越好</p>
+    <ul class="keys">
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键移动，靠近怪物自动挥刀</li>
+      <li><kbd>空格</kbd> 或点击画面：旋风斩（360° 横扫，有冷却）</li>
+      <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 升级时选强化 · <kbd>P</kbd> 暂停 · <kbd>M</kbd> 静音</li>
+      <li>手机：按住屏幕拖动移动，右下角按钮放旋风斩</li>
+    </ul>
+    <button type="button" class="btn btn-primary" id="btn-start">开始游戏</button>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section class="overlay" id="ov-level" hidden>
+  <div class="panel">
+    <h2 class="h2">升级！选一项强化</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="overlay" id="ov-pause" hidden>
+  <div class="panel panel-sm">
+    <h2 class="h2">已暂停</h2>
+    <button type="button" class="btn btn-primary" id="btn-resume">继续</button>
+    <button type="button" class="btn btn-ghost" id="btn-restart-p">重新开始</button>
+  </div>
+</section>
+
+<section class="overlay" id="ov-over" hidden>
+  <div class="panel panel-sm">
+    <h2 class="h2" id="over-title">被淹没了</h2>
+    <div class="stats" id="over-stats"></div>
+    <button type="button" class="btn btn-primary" id="btn-restart">再来一局</button>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff">这个游戏需要启用 JavaScript。</p></noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
